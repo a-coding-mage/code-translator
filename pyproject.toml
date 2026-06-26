@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-translator"
+version = "0.1.0"
+description = "Translate code with Gemma, then review/fix with Claude or Codex."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=2.8",
+    "python-dotenv>=1.2",
+    "claude-agent-sdk>=0.2.91",
+    "mcp>=1.27",
+    "click>=8.1",
+    "colorama>=0.4.6",
+    "tenacity>=9.0",
+]
+
+[project.scripts]
+code-translator = "code_translator.cli:main"
+code-translator-mcp = "code_translator.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["code_translator*"]
